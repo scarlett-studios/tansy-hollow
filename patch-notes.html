@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patch notes for Tansy Hollow</title>
+<meta name="description" content="What changed in each version of Tansy Hollow.">
+<meta property="og:title" content="Tansy Hollow patch notes">
+<meta property="og:description" content="What changed in each version.">
+<meta property="og:url" content="https://scarlett-studios.github.io/tansy-hollow/patch-notes.html">
+<meta property="og:image" content="https://scarlett-studios.github.io/tansy-hollow/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#59a7df">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Jersey 10";src:url(fonts/jersey10.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;font-weight:700;src:url(fonts/atkinson-700.woff2) format("woff2");font-display:swap}
+:root{--ink:#2b1a33;--paper:#fbecc8;--paper2:#f0d6a2;--wood:#a8663a;--wood-l:#d99a5c;--wood-d:#5a3220;--gold:#ffe27a;--gold-d:#f0a02c;--cream:#fff4dc;--pix:"Jersey 10",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.55 Atkinson,system-ui,sans-serif;color:#4a2c24;background:#59a7df}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.wrap{width:min(860px,100% - 2.6rem);margin-inline:auto}
+.btn{display:inline-block;font:400 1.65rem/1 var(--pix);text-decoration:none;color:#4a2c24;cursor:pointer;border:0;padding:.62em .95em .7em;background:#f3c878;box-shadow:0 0 0 3px var(--wood-d),inset 0 4px 0 #ffe7b4,inset 0 -6px 0 #cf9350}
+.btn:hover{background:#ffe09a}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 3px var(--wood-d),inset 0 4px 0 #cf9350}
+.btn.quiet{color:#fff4dc;background:#8d5230;box-shadow:0 0 0 3px var(--wood-d),inset 0 4px 0 #b57548,inset 0 -6px 0 #6b3a22}
+.btn.quiet:hover{background:#a05f39}
+
+header{padding:1.6rem 0 2.6rem}
+header .btn{font-size:1.35rem}
+h1{font:400 clamp(3.6rem,11vw,7rem)/.85 var(--pix);color:var(--gold);margin:clamp(1.8rem,5vw,3rem) 0 1.4rem;--o:#5a2a30;text-shadow:0 .028em 0 var(--gold-d),.045em 0 0 var(--o),-.045em 0 0 var(--o),0 -.045em 0 var(--o),.045em .045em 0 var(--o),-.045em .045em 0 var(--o),.045em -.045em 0 var(--o),-.045em -.045em 0 var(--o),.045em .075em 0 var(--o),-.045em .075em 0 var(--o),0 .075em 0 var(--o),.03em .13em 0 rgba(20,20,60,.38)}
+header p{color:#10203f;max-width:32em;font-weight:700}
+/* each version is a wooden sign; opening it unrolls the paper */
+details{border:5px solid var(--wood);outline:3px solid var(--wood-d);box-shadow:9px 11px 0 rgba(20,10,40,.28);margin-bottom:2.2rem;background:var(--paper)}
+summary{display:grid;grid-template-columns:auto 1fr auto 22px;gap:.2rem 1.1rem;align-items:center;cursor:pointer;list-style:none;padding:.85rem 1.2rem 1rem;background:#f3c878;box-shadow:inset 0 0 0 3px var(--wood-d),inset 0 7px 0 #ffe7b4}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#ffe09a}
+summary h2{font:400 2.7rem/1 var(--pix);display:inline}
+summary span{font:400 1.6rem/1.05 var(--pix)}
+summary time{font-size:1rem}
+/* a pixel arrow that turns when open */
+summary::after{content:"";width:22px;height:22px;background:var(--wood-d);clip-path:polygon(0 27%,18% 27%,18% 45%,36% 45%,36% 64%,64% 64%,64% 45%,82% 45%,82% 27%,100% 27%,100% 45%,82% 45%,82% 64%,64% 64%,64% 82%,36% 82%,36% 64%,18% 64%,18% 45%,0 45%)}
+details[open] summary::after{transform:scaleY(-1)}
+summary:focus-visible{outline-offset:-9px;outline-color:var(--ink);box-shadow:inset 0 0 0 3px var(--wood-d)}
+.notes{padding:1.7rem 1.5rem 2rem}
+.notes h3{font:400 1.85rem/1.05 var(--pix);margin:2rem 0 .7rem}
+.notes h3:first-child{margin-top:0}
+.notes p{max-width:38em}
+.plain li{position:relative;padding-left:1.5rem;margin-top:.55rem;max-width:38em}
+.plain li::before{content:"";position:absolute;left:.1rem;top:.58em;width:9px;height:9px;background:#6fae45;box-shadow:inset -3px -3px 0 #4c8235}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.6rem;margin-top:1rem}
+.items li{display:grid;grid-template-columns:60px 1fr;gap:.9rem;align-items:start;line-height:1.4}
+.items i{width:60px;height:60px;background:url(data:image/png;base64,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) calc(var(--i)*-60px) 0/1140px 60px var(--paper2);image-rendering:pixelated;box-shadow:0 0 0 2px #c99a5e}
+.items em{font:400 1.2rem/1 var(--pix);background:#cfe3b0;color:#2f4a20;padding:.05em .4em .1em;white-space:nowrap}
+.more{margin-top:1.8rem!important}
+.land{background:#59a7df url(img/hero.webp) center bottom/cover no-repeat;height:min(56.25vw,760px);image-rendering:pixelated;margin-top:-3rem}
+main{position:relative;z-index:1}
+footer{background:#0e0c22;color:#cfc8e6;padding:3rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}
+footer img{width:min(260px,70vw)}
+@media(max-width:640px){
+ .items{grid-template-columns:1fr}
+ summary{grid-template-columns:1fr 22px;padding-inline:1rem}
+ summary span,summary time{grid-column:1}
+ summary::after{grid-column:2;grid-row:1}
+ .notes{padding-inline:1.1rem}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="btn quiet" href="index.html">Back to the farm</a>
+  <h1>Patch notes</h1>
+  <p>What changed in each version of Tansy Hollow, newest first. Updating won't touch your farm: saves are kept apart from the game.</p>
+</div></header>
+
+<main class="wrap">
+
+<!-- To add a version: copy one whole <details> block, paste it above the newest one, change the id and text,
+     and move the word "open" so only the newest version starts open. -->
+
+<details id="v1.4" open>
+  <summary><h2>1.4</h2><span>More to make, and a nap</span><time datetime="2027-01-01">1 January 2027</time></summary>
+  <div class="notes">
+    <h3>Rest in bed</h3>
+    <ul class="plain">
+      <li>Go to bed and you can now choose to rest. Six hours pass, and you get half your energy and health back.</li>
+      <li>Furnaces, kegs and other machines keep working while you rest.</li>
+      <li>You can rest until 8 pm. After that, it's bedtime.</li>
+    </ul>
+    <h3>Eight new recipes anyone can make</h3>
+    <p>No skill level needed.</p>
+    <ul class="items">
+<li><i style="--i:0"></i><div><b>Campfire</b><br>Warm, bright and good company after dark.</div></li>
+<li><i style="--i:1"></i><div><b>Stone Lantern</b><br>A soft light that looks a hundred years old.</div></li>
+<li><i style="--i:2"></i><div><b>Stone Wall</b><br>Blocks sit flush against each other.</div></li>
+<li><i style="--i:3"></i><div><b>Hedge</b><br>A neat, flowering wall.</div></li>
+<li><i style="--i:4"></i><div><b>Gravel Path</b><br>You walk a little faster on it.</div></li>
+<li><i style="--i:5"></i><div><b>Wooden Chair</b><br>Somewhere to put your coat.</div></li>
+<li><i style="--i:6"></i><div><b>Hay</b><br>Made from fibre, for hungry animals.</div></li>
+<li><i style="--i:7"></i><div><b>Garlic Bread</b><br>No kitchen needed.</div></li>
+    </ul>
+    <h3>Eleven new recipes to work towards</h3>
+    <p>Each one unlocks at the skill level shown.</p>
+    <ul class="items">
+<li><i style="--i:8"></i><div><b>Bait</b> <em>Fishing 1</em><br>Carry some when you fish and bites come twice as fast.</div></li>
+<li><i style="--i:9"></i><div><b>Hearty Tonic</b> <em>Combat 1</em><br>Restores 70 health at once.</div></li>
+<li><i style="--i:10"></i><div><b>Trail Bar</b> <em>Foraging 2</em><br>Fits in a pocket. Survives a pocket.</div></li>
+<li><i style="--i:11"></i><div><b>Charcoal Kiln</b> <em>Foraging 3</em><br>Turns 10 wood into a lump of coal.</div></li>
+<li><i style="--i:12"></i><div><b>Quick-Grow Tonic</b> <em>Farming 3</em><br>Crops on treated soil often grow an extra day overnight.</div></li>
+<li><i style="--i:13"></i><div><b>Blasting Charge</b> <em>Mining 3</em><br>Clears rocks, ore and monsters. Step back.</div></li>
+<li><i style="--i:14"></i><div><b>Crystal Lamp</b> <em>Mining 4</em><br>Glows violet, day and night.</div></li>
+<li><i style="--i:15"></i><div><b>Guard Charm</b> <em>Combat 4</em><br>Carry it to take a quarter less damage.</div></li>
+<li><i style="--i:16"></i><div><b>Steady Float</b> <em>Fishing 5</em><br>Carry it to fish with a bigger net.</div></li>
+<li><i style="--i:17"></i><div><b>Seed Maker</b> <em>Farming 6</em><br>Turns any crop into two packets of its seeds.</div></li>
+<li><i style="--i:18"></i><div><b>Grand Sprinkler</b> <em>Farming 9</em><br>Waters the 24 tiles around it each morning.</div></li>
+    </ul>
+    <h3>Also changed</h3>
+    <ul class="plain"><li>The crafting list is now in order of the level each recipe needs.</li></ul>
+    <p class="more"><a href="https://scarlett-studios.itch.io/tansy-hollow/devlog/1948955/1400-major-update">Read the 1.4 post on itch.io</a></p>
+  </div>
+</details>
+
+<details id="v1.3">
+  <summary><h2>1.3</h2><span>Xbox controller buttons</span><time datetime="2027-01-01">1 January 2027</time></summary>
+  <div class="notes">
+    <ul class="plain">
+      <li>Pick up an Xbox controller and the game shows its buttons instead of keyboard keys. Go back to the keyboard and the keys return.</li>
+      <li>Button prompts appear in menus, shops, letters, conversations and while fishing.</li>
+      <li>Stand by something you can use and a prompt says what A will do, such as Talk, Open or Harvest.</li>
+    </ul>
+    <p class="more"><a href="https://scarlett-studios.itch.io/tansy-hollow/devlog/1948510/1300-xbox-controllers">Read the 1.3 post on itch.io</a></p>
+  </div>
+</details>
+
+<details id="v1.2">
+  <summary><h2>1.2</h2><span>The first release</span><time datetime="2027-01-01">1 January 2027</time></summary>
+  <div class="notes">
+    <p>The first version anyone could download. Earlier builds were only for testing.</p>
+    <h3>What it came with</h3>
+    <ul class="plain">
+      <li>A farm of your own, with 16 crops over four seasons, plus chickens, cows and sheep.</li>
+      <li>Ten villagers to befriend, four of whom you can marry.</li>
+      <li>A 40-floor mine, 14 kinds of fish, and four festivals.</li>
+      <li>The lantern tree, and the story that goes with it.</li>
+    </ul>
+    <h3>Changed during testing</h3>
+    <ul class="plain">
+      <li>Rain leaves puddles. Click one to fill your watering can. They dry up by the afternoon after the rain.</li>
+      <li>Ploughed the wrong spot? Use the hoe on it again, or the pickaxe, to put it back. Soil with a crop in it is safe from the hoe.</li>
+      <li>Fences now meet the walls of your house without a gap.</li>
+    </ul>
+    <p class="more"><a href="https://scarlett-studios.itch.io/tansy-hollow/devlog/1948360/1200-release">Read the 1.2 post on itch.io</a></p>
+  </div>
+</details>
+
+</main>
+<div class="land" role="img" aria-label="The farmhouse and the lantern tree on a spring morning"></div>
+<footer><div class="wrap"><img src="img/studio.png" alt="Scarlett Studios" width="1066" height="416"><a class="btn" href="index.html#play">Get the game</a></div></footer>
+<script>
+// a link such as patch-notes.html#v1.3 opens that version
+function jump(){const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+addEventListener('hashchange',jump);jump();
+</script>
+</body>
+</html>
