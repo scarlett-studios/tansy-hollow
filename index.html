@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tansy Hollow, a farming game by Scarlett Studios</title>
+<meta name="description" content="Fix up a leaning farm, befriend ten neighbours, and light the four lanterns on a very old tree. A pixel-art farming game for Windows.">
+<meta property="og:title" content="Tansy Hollow">
+<meta property="og:description" content="A farming game about fishing, neighbours and four lanterns. For Windows.">
+<meta property="og:image" content="img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#58a4dc">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Jersey 10";src:url(fonts/jersey10.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;font-weight:700;src:url(fonts/atkinson-700.woff2) format("woff2");font-display:swap}
+:root{--ink:#2b1a33;--paper:#fbecc8;--paper2:#f0d6a2;--wood:#a8663a;--wood-l:#d99a5c;--wood-d:#5a3220;--gold:#ffe27a;--gold-d:#f0a02c;--cream:#fff4dc;--pix:"Jersey 10",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.6 Atkinson,system-ui,sans-serif;color:var(--ink);background:#14122f}
+img,video{display:block;max-width:100%;height:auto}
+img{image-rendering:pixelated}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h2{font:400 clamp(2.9rem,6.2vw,5rem)/.92 var(--pix);text-wrap:balance}
+h3{font:400 2rem/1 var(--pix)}
+.lead{max-width:34em}
+.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.night{color:var(--cream)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.s1{background:linear-gradient(#a9dcf2 0.00% 14.29%,#b0dff1 14.29% 28.57%,#b7e1f1 28.57% 42.86%,#bee4f0 42.86% 57.14%,#c5e7ef 57.14% 71.43%,#cce9ef 71.43% 85.71%,#d3ecee 85.71% 100.00%)}
+.s2{background:linear-gradient(#d3ecee 0.00% 14.29%,#daeae4 14.29% 28.57%,#e0e9db 28.57% 42.86%,#e7e8d1 42.86% 57.14%,#eee6c7 57.14% 71.43%,#f4e4be 71.43% 85.71%,#fbe3b4 85.71% 100.00%)}
+.s3{background:linear-gradient(#fbe3b4 0.00% 16.67%,#fbdba9 16.67% 33.33%,#fad49e 33.33% 50.00%,#facc92 50.00% 66.67%,#f9c587 66.67% 83.33%,#f9bd7c 83.33% 100.00%)}
+.s4{background:linear-gradient(#f9bd7c 0.00% 14.29%,#f7b679 14.29% 28.57%,#f6ae75 28.57% 42.86%,#f4a772 42.86% 57.14%,#f2a06f 57.14% 71.43%,#f1986b 71.43% 85.71%,#ef9168 85.71% 100.00%)}
+.s5{background:linear-gradient(#a63f63 0.00% 14.29%,#993d66 14.29% 28.57%,#8c3a68 28.57% 42.86%,#80386b 42.86% 57.14%,#73366e 57.14% 71.43%,#663370 71.43% 85.71%,#593173 85.71% 100.00%)}
+.s6{background:linear-gradient(#4a2b6b 0.00% 14.29%,#442a68 14.29% 28.57%,#3e2864 28.57% 42.86%,#382761 42.86% 57.14%,#32265e 57.14% 71.43%,#2c245a 71.43% 85.71%,#262357 85.71% 100.00%)}
+.s7{background:linear-gradient(#211e4c 0.00% 14.29%,#1f1c47 14.29% 28.57%,#1d1a42 28.57% 42.86%,#1a183e 42.86% 57.14%,#181639 57.14% 71.43%,#161434 71.43% 85.71%,#14122f 85.71% 100.00%)}
+/* wooden frame, as in the game's own windows */
+.frame{border:5px solid var(--wood);outline:3px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-d),9px 11px 0 rgba(20,10,40,.28);background:var(--wood-d)}
+.btn{display:inline-block;font:400 1.65rem/1 var(--pix);text-decoration:none;color:#4a2c24;cursor:pointer;border:0;padding:.62em .95em .7em;background:#f3c878;box-shadow:0 0 0 3px var(--wood-d),inset 0 4px 0 #ffe7b4,inset 0 -6px 0 #cf9350}
+.btn:hover{background:#ffe09a}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 3px var(--wood-d),inset 0 4px 0 #cf9350}
+.btn.quiet{color:#fff4dc;background:#8d5230;box-shadow:0 0 0 3px var(--wood-d),inset 0 4px 0 #b57548,inset 0 -6px 0 #6b3a22}
+.btn.quiet:hover{background:#a05f39}
+/* hero */
+.hero{position:relative;min-height:min(100svh,62vw);padding:clamp(2.2rem,5.4vw,5.2rem) 1.5rem 0;background:#5aa6dc url(img/hero.webp) center bottom/cover no-repeat;image-rendering:pixelated;text-align:center}
+.hero h1{font:400 clamp(4.4rem,13.6vw,12.5rem)/.8 var(--pix);color:var(--gold);letter-spacing:.005em;--o:#5a2a30;text-shadow:0 .028em 0 var(--gold-d),.045em 0 0 var(--o),-.045em 0 0 var(--o),0 -.045em 0 var(--o),.045em .045em 0 var(--o),-.045em .045em 0 var(--o),.045em -.045em 0 var(--o),-.045em -.045em 0 var(--o),.045em .075em 0 var(--o),-.045em .075em 0 var(--o),0 .075em 0 var(--o),.03em .13em 0 rgba(20,20,60,.38)}
+.hero p{font:400 clamp(1.5rem,2.6vw,2.2rem)/1.1 var(--pix);color:#fff;margin:1.1em 0 .9em;text-shadow:2px 2px 0 #2a3a66,-2px 2px 0 #2a3a66,2px -2px 0 #2a3a66,-2px -2px 0 #2a3a66,0 3px 0 #2a3a66}
+.row{display:flex;flex-wrap:wrap;gap:1.1rem}
+.hero .row{justify-content:center}
+/* trailer */
+.trailer{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(2rem,4.5vw,4rem);align-items:end}
+.trailer video{width:100%;aspect-ratio:16/9}
+.trailer p{margin-top:1.1rem}
+/* seasons */
+.tabs{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.8rem 0 1.5rem}
+.tabs .btn[aria-pressed=true]{background:#ffe27a;box-shadow:0 0 0 3px var(--wood-d),inset 0 -4px 0 #f0a02c,inset 0 4px 0 #fff3bd}
+.stack{display:grid;aspect-ratio:16/9}
+.stack img{grid-area:1/1;width:100%;visibility:hidden}
+.stack img.on{visibility:visible}
+.crops{margin-top:1.4rem;min-height:3.3em}
+/* village */
+.village{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.village .lead{margin-top:1.2rem}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem}
+.faces button{padding:0;border:0;cursor:pointer;background:#cfe8c0;box-shadow:0 0 0 3px var(--wood-d)}
+.faces button img{width:100%}
+.faces button:hover{background:#e6f5d6}
+.faces button[aria-pressed=true]{background:#ffe08a;box-shadow:0 0 0 3px var(--wood-d),0 0 0 7px #ffe27a,0 0 0 10px var(--wood-d)}
+.say{position:relative;margin-top:2.8rem;background:var(--paper);padding:1.9rem 1.5rem 1.4rem;min-height:10.6rem}
+.say b{position:absolute;top:-1.35rem;left:.9rem;font:400 1.6rem/1 var(--pix);background:#f7cf6a;padding:.32em .6em .36em;box-shadow:0 0 0 3px var(--wood-d)}
+.say p{font:400 1.6rem/1.18 var(--pix);color:#4a2c24}
+.say small{display:block;margin-top:.7rem;font:400 1rem/1.4 Atkinson,sans-serif;color:#74503c}
+/* afternoon */
+.pm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem clamp(1rem,2.5vw,2rem)}
+.pm h2{grid-column:1/9}
+.pm figure{margin:0}
+.pm figcaption{margin-top:1.25rem;max-width:32em}
+.pm figcaption h3{margin-bottom:.35rem}
+.pm .a{grid-column:1/8;margin-top:1rem}.pm .b{grid-column:8/13;margin-top:7.5rem}.pm .c{grid-column:3/11;margin-top:1.5rem}
+/* festivals */
+.s5::before{content:"";display:block;height:9rem;margin-top:calc(-1*clamp(4.5rem,10vw,8.5rem));margin-bottom:clamp(2rem,5vw,4rem);background:linear-gradient(#e98a68 0.00% 14.29%,#de7e67 14.29% 28.57%,#d47366 28.57% 42.86%,#c96765 42.86% 57.14%,#bf5b65 57.14% 71.43%,#b54f64 71.43% 85.71%,#aa4463 85.71% 100.00%)}
+.fest img{width:100%}
+.fest .lead{margin:1.2rem 0 2.4rem}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin:2.4rem 0 0;padding:0;list-style:none}
+.dates h3{color:var(--gold);margin-bottom:.35rem;font-size:1.8rem}
+/* tree */
+.tree .stack{margin-top:2.4rem}
+.tree .stack img{visibility:visible;opacity:0;transition:opacity 1.1s steps(7)}
+.tree .stack img.on{opacity:1}
+.tree .lead{margin:1.2rem 0 1.8rem}
+/* download */
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.get .btn{font-size:2rem;margin:1.8rem 0 1rem}
+.keys{width:100%;border-collapse:collapse;background:var(--paper);color:#4a2c24}
+#ctl{margin:.5rem 0 1.3rem}
+.keys th,.keys td{padding:.5rem .9rem;text-align:left;font-weight:400;border-top:2px solid var(--paper2)}
+.keys thead th{font:400 1.35rem/1 var(--pix);border:0;padding-top:.9rem}
+.keys tbody th{font-weight:700}
+.keys img{display:inline-block;vertical-align:-6px;margin-right:4px}
+.faq{margin-top:2.4rem}
+.faq details{border-top:3px solid #4b4684}
+.faq details:last-child{border-bottom:3px solid #4b4684}
+.faq summary{font:400 1.55rem/1.15 var(--pix);padding:.75rem 0;cursor:pointer}
+.faq p{padding-bottom:1.1rem;max-width:36em}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#3a3570;padding:.1em .35em}
+footer{background:#0e0c22;color:#cfc8e6;padding:4rem 0 3.5rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:2rem 4rem;align-items:flex-end;justify-content:space-between}
+footer img{width:min(330px,80vw)}
+footer p{max-width:30em;font-size:1rem}
+/* the clock */
+.clock{position:fixed;z-index:5;top:14px;right:14px;background:var(--paper);color:#4a2c24;font:400 1.45rem/1 var(--pix);padding:.6rem .8rem .65rem;display:flex;gap:.7rem;align-items:center;box-shadow:inset 0 0 0 3px var(--wood-d),0 0 0 5px var(--wood),0 0 0 8px var(--wood-d)}
+.clock i{width:18px;height:18px;background:var(--gold-d);box-shadow:inset 0 0 0 4px #ffcf4a}
+.clock.dark i{background:#8d86c9;box-shadow:inset 5px 0 0 #f3efff,inset 0 0 0 2px #d8d2f5}
+.clock span{min-width:4.2em}
+@media(max-width:860px){
+ .trailer,.village,.get{grid-template-columns:1fr}
+ .pm .a,.pm .b,.pm .c,.pm h2{grid-column:1/-1;margin-top:1rem}
+ .dates{grid-template-columns:1fr 1fr}
+ .hero{min-height:0;padding-bottom:58vw;background-size:auto 64vw;background-color:#5aa6dc}
+ .clock{top:auto;bottom:12px;right:12px;font-size:1.2rem;padding:.45rem .6rem}
+}
+@media(max-width:480px){.wrap{width:calc(100% - 2.2rem)}.dates{grid-template-columns:1fr}.faces{gap:.5rem}.keys th,.keys td{padding:.45rem .55rem}.say{min-height:13rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tree .stack img{transition:none}}
+</style>
+</head>
+<body>
+<div class="clock" id="clock" aria-hidden="true"><i></i><span>6:00 am</span></div>
+
+<header class="hero">
+  <h1>Tansy Hollow</h1>
+  <p>A game about farming, fishing and four lanterns</p>
+  <div class="row"><a class="btn" href="#play">Download for Windows</a><a class="btn quiet" href="#trailer">Watch the trailer</a></div>
+</header>
+
+<main>
+<section class="s1" id="trailer"><div class="wrap trailer">
+  <video class="frame" controls preload="none" poster="img/poster.webp" playsinline><source src="video/trailer.mp4" type="video/mp4">Your browser can't play this video. <a href="video/trailer.mp4">Download the trailer</a> instead.</video>
+  <div><h2>It's yours now</h2>
+  <p>One room, one bed, and a field that's mostly weeds. The farm has been leaning for a while. Somebody before you left the fire laid.</p>
+  <p>Nobody will rush you. Dig a patch, plant some turnips, and see who waves from the road.</p></div>
+</div></section>
+
+<section class="s2" id="seasons"><div class="wrap">
+  <h2>One field, four seasons</h2>
+  <div class="tabs" role="group" aria-label="Choose a season">
+    <button class="btn" aria-pressed="true" data-s="spring">Spring</button><button class="btn" aria-pressed="false" data-s="summer">Summer</button><button class="btn" aria-pressed="false" data-s="autumn">Autumn</button><button class="btn" aria-pressed="false" data-s="winter">Winter</button>
+  </div>
+  <div class="stack frame" id="field"><img class="on" data-s="spring" src="img/spring.webp" width="1920" height="1080" alt="The farm in spring, with rows of turnips, strawberries and cauliflowers inside a wooden fence"><img data-s="summer" src="img/summer.webp" width="1920" height="1080" alt="The same farm in summer, with tomatoes, sweetcorn, blueberries and melons"><img data-s="autumn" src="img/autumn.webp" width="1920" height="1080" alt="The same farm in autumn, the grass gone gold, with grapes, pumpkins and aubergines"><img data-s="winter" src="img/winter.webp" width="1920" height="1080" alt="The same farm under snow, with frostberries and kale still growing"></div>
+  <p class="crops lead" id="crops" aria-live="polite">Turnips are quick. Strawberries keep fruiting until the month is out. Cauliflowers take their time.</p>
+</div></section>
+
+<section class="s3" id="village"><div class="wrap village">
+  <div><h2>Ten neighbours, and their opinions</h2>
+  <p class="lead">They keep their own hours, remember what you gave them, and have birthdays. Four of them might marry you. One of them is nine and would like to know if slimes have bones.</p>
+  <p class="lead">Pick somebody to say hello.</p></div>
+  <div><div class="faces" id="faces" role="group" aria-label="Villagers"></div>
+  <div class="say frame" aria-live="polite"><b id="who">Pip</b><p id="line">When I'm big I'm going to be an adventurer like Silas, or a duck.</p><small id="role">Odalys's son, age 9</small></div></div>
+</div></section>
+
+<section class="s4" id="afternoon"><div class="wrap pm">
+  <h2>The crops can look after themselves until tea</h2>
+  <figure class="a"><img class="frame" loading="lazy" src="img/fish.webp" width="1920" height="1080" alt="The farmer fishing from a wooden pier at dusk as the float dips"><figcaption><h3>Go fishing</h3><p>Fourteen kinds, in the river, the sea and one flooded bit of the mine. Some only bite in the rain. One of them is older than the village.</p></figcaption></figure>
+  <figure class="b"><img class="frame" loading="lazy" src="img/mine.webp" width="1920" height="1080" alt="The farmer swinging a sword at blue slimes and bats in an icy cave"><figcaption><h3>Go down the mine</h3><p>Forty floors of copper, ice and things that wobble. Take a sword and some lunch.</p></figcaption></figure>
+  <figure class="c"><img class="frame" loading="lazy" src="img/animals.webp" width="1920" height="1080" alt="Cows, chickens and a sheep outside a red barn and a small coop"><figcaption><h3>Or stay in and make things</h3><p>Chickens, cows and sheep need feeding and fussing. Then there's cheese, cordial, jam and 38 things to build, from a fence to a sprinkler that waters 24 tiles.</p></figcaption></figure>
+</div></section>
+
+<section class="s5 night" id="festivals"><div class="wrap fest">
+  <h2>On the fourteenth, everyone stops work</h2>
+  <p class="lead">Every season has its festival, and the whole village turns up in the square.</p>
+  <img class="frame" loading="lazy" src="img/festival.webp" width="1920" height="1080" alt="The village square on a winter night, with bunting, market stalls and paper lanterns drifting up">
+  <ul class="dates">
+    <li><h3>Blossom Scramble</h3>Spring. Twelve paper blossoms, half a minute, no elbows.</li>
+    <li><h3>Lantern Regatta</h3>Summer. Little boats at dusk, and someone to stand next to.</li>
+    <li><h3>Harvest Show</h3>Autumn. Enter your best pumpkin. The judge can't be bribed.</li>
+    <li><h3>The Long Night</h3>Winter. One candle, passed hand to hand around the square.</li>
+  </ul>
+</div></section>
+
+<section class="s6 night tree" id="tree"><div class="wrap">
+  <h2>South of your farm there's a tree</h2>
+  <p class="lead">It used to hold four lanterns, one for each season. They went out when people stopped bringing it things. You could start again.</p>
+  <button class="btn" id="light" aria-pressed="false">Light the lanterns</button>
+  <div class="stack frame" id="lt"><img class="on" src="img/tree_dark.webp" width="1920" height="1080" loading="lazy" alt="The farmer standing alone before a huge dark tree at night"><img src="img/tree_lit.webp" width="1920" height="1080" loading="lazy" alt="The same tree with its four lanterns glowing, and the whole village gathered beneath it"></div>
+</div></section>
+
+<section class="s7 night" id="play"><div class="wrap get">
+  <div><h2>It's late. One more day?</h2>
+  <a class="btn" href="download/TansyHollow-Windows.zip" download>Download for Windows</a>
+  <p>Version 1.4, a 10 MB zip. Unzip it and run TansyHollow.exe. There's nothing to install.</p>
+  <div class="faq">
+    <details><summary>Windows says it protected my PC</summary><p>That appears because the game isn't signed by a registered publisher. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+    <details><summary>Where is my farm saved?</summary><p>In <code>%APPDATA%\TansyHollow</code>. Saves are kept apart from the game, so you can update it without losing anything.</p></details>
+    <details><summary>Does it work with a controller?</summary><p>Yes. Pick up an Xbox controller and the button prompts change to match.</p></details>
+    <details><summary>Is there a Mac or Linux version?</summary><p>No, only Windows for now.</p></details>
+  </div></div>
+  <div><h3 id="ctl">Controls</h3><div class="frame"><table class="keys" aria-labelledby="ctl">
+   <thead><tr><th scope="col">To</th><th scope="col">Keyboard and mouse</th><th scope="col">Xbox</th></tr></thead>
+   <tbody>
+   <tr><th scope="row">Move</th><td>WASD or arrows</td><td><img src="img/pad_ls.png" alt="Left stick"></td></tr>
+   <tr><th scope="row">Use what you're holding</th><td>Left click or Space</td><td><img src="img/pad_x.png" alt="X"></td></tr>
+   <tr><th scope="row">Talk, open, harvest</th><td>Right click or E</td><td><img src="img/pad_a.png" alt="A"></td></tr>
+   <tr><th scope="row">Choose an item</th><td>1 to 0, or the wheel</td><td><img src="img/pad_lb.png" alt="LB"><img src="img/pad_rb.png" alt="RB"></td></tr>
+   <tr><th scope="row">Bag and menus</th><td>Tab</td><td><img src="img/pad_y.png" alt="Y"></td></tr>
+   <tr><th scope="row">Map</th><td>M</td><td><img src="img/pad_view.png" alt="View"></td></tr>
+   <tr><th scope="row">Walk slowly</th><td>Shift</td><td><img src="img/pad_lt.png" alt="LT"></td></tr>
+   <tr><th scope="row">Full screen</th><td>F11</td><td></td></tr>
+   </tbody></table></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="img/studio.png" alt="Scarlett Studios" width="1066" height="416"><p>Tansy Hollow is made by Scarlett Studios with raylib. Lettering is Jersey 10, and the reading type is Atkinson Hyperlegible, both under the SIL Open Font Licence.</p></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),calm=matchMedia('(prefers-reduced-motion:reduce)');
+// the clock: top of the page is 6:00 am, the bottom is 2:00 am, in ten-minute ticks like the game
+const clock=$('#clock'),face=clock.querySelector('span');let due=false;
+function tick(){due=false;const m=document.documentElement,p=Math.min(1,Math.max(0,scrollY/Math.max(1,m.scrollHeight-innerHeight)));const t=360+Math.round(p*120)*10,h=Math.floor(t/60)%24;face.textContent=(h%12||12)+':'+String(t%60).padStart(2,'0')+(h<12?' am':' pm');clock.classList.toggle('dark',t>=1080)}
+addEventListener('scroll',()=>{if(!due){due=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',tick);tick();
+// seasons
+const crops={spring:"Turnips are quick. Strawberries keep fruiting until the month is out. Cauliflowers take their time.",summer:"Tomatoes, sweetcorn, melons, and blueberries by the handful. Water early, then find some shade.",autumn:"Grapes, aubergines and beetroot, and pumpkins for the Harvest Show. Everything smells of leaves.",winter:"Yes, things still grow. Frostberries, icicle radishes and snowcap kale, slowly and not very politely."};
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#field img').forEach(i=>i.classList.toggle('on',i.dataset.s===b.dataset.s));$('#crops').textContent=crops[b.dataset.s]});
+// villagers: every line is from the game
+const V=[["pip","Pip","Odalys's son, age 9","When I'm big I'm going to be an adventurer like Silas, or a duck."],["hettie","Hettie","Lamplighter","You walk like someone who intends to come back. I've always liked that in a person."],["maren","Maren","Fisher","When the float dips, count nothing. Just pull. Counting is how they get away."],["juno","Juno","Carpenter","Measure twice, cut once, find out you measured the wrong plank, cry, cut again."],["idris","Idris","Doctor","I'm cataloguing every plant in the hollow. I'm on 'F'. There are a great many ferns."],["teo","Teo","Cook","Get Juno to build you a kitchen. Then come back and I'll be jealous of it."],["odalys","Odalys","Shopkeeper","I'm open nine to five. If you knock at six I will hear it and I will not come down."],["bram","Bram","Blacksmith","I knit. Don't make a face. It's the same as chain, only softer."],["percy","Percy","Mayor","I keep a ledger of everything that happens here. Yesterday's entry reads, 'Duck.'"],["silas","Silas","Adventurer, mostly retired","The lift remembers every fifth floor. Get to a five, then go home."]];
+let typing;const line=$('#line');
+function hello(v,b){$$('#faces button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#who').textContent=v[1];$('#role').textContent=v[2];clearInterval(typing);if(calm.matches){line.textContent=v[3];return}
+ line.innerHTML='';const a=document.createElement('span'),z=document.createElement('span');z.style.opacity=0;line.append(a,z);let n=0;z.textContent=v[3];typing=setInterval(()=>{n++;a.textContent=v[3].slice(0,n);z.textContent=v[3].slice(n);if(n>=v[3].length)clearInterval(typing)},17)}
+V.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',v[1]);b.setAttribute('aria-pressed',i===0);b.innerHTML=`<img src="img/${v[0]}.png" alt="" width="96" height="96">`;b.onclick=()=>hello(v,b);$('#faces').append(b)});
+// the tree
+$('#light').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Let them go out':'Light the lanterns';$('#lt').lastElementChild.classList.toggle('on',on)};
+</script>
+</body>
+</html>
