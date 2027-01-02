@@ -81,7 +81,7 @@ section{padding-block:clamp(4.5rem,10vw,8.5rem)}
 .pm figure{margin:0}
 .pm figcaption{margin-top:1.25rem;max-width:32em}
 .pm figcaption h3{margin-bottom:.35rem}
-.pm .a{grid-column:1/8;margin-top:1rem}.pm .b{grid-column:8/13;margin-top:7.5rem}.pm .c{grid-column:3/11;margin-top:1.5rem}
+.pm .a{grid-column:1/8;margin-top:1rem}.pm .b{grid-column:8/13;margin-top:7.5rem}.pm .d{grid-column:1/6;margin-top:5rem}.pm .c{grid-column:6/13;margin-top:1.5rem}
 /* festivals */
 .s5::before{content:"";display:block;height:9rem;margin-top:calc(-1*clamp(4.5rem,10vw,8.5rem));margin-bottom:clamp(2rem,5vw,4rem);background:linear-gradient(#e98a68 0.00% 14.29%,#de7e67 14.29% 28.57%,#d47366 28.57% 42.86%,#c96765 42.86% 57.14%,#bf5b65 57.14% 71.43%,#b54f64 71.43% 85.71%,#aa4463 85.71% 100.00%)}
 .fest img{width:100%}
@@ -120,7 +120,7 @@ footer p{max-width:30em;font-size:1rem}
 .clock span{min-width:4.2em}
 @media(max-width:860px){
  .trailer,.village,.get{grid-template-columns:1fr}
- .pm .a,.pm .b,.pm .c,.pm h2{grid-column:1/-1;margin-top:1rem}
+ .pm .a,.pm .b,.pm .c,.pm .d,.pm h2{grid-column:1/-1;margin-top:1rem}
  .dates{grid-template-columns:1fr 1fr}
  .hero{min-height:0;padding-bottom:58vw;background-size:auto 64vw;background-color:#5aa6dc}
  .clock{top:auto;bottom:12px;right:12px;font-size:1.2rem;padding:.45rem .6rem}
@@ -165,9 +165,10 @@ footer p{max-width:30em;font-size:1rem}
 
 <section class="s4" id="afternoon"><div class="wrap pm">
   <h2>The crops can look after themselves until tea</h2>
-  <figure class="a"><img class="frame" loading="lazy" src="img/fish.webp" width="1920" height="1080" alt="The farmer fishing from a wooden pier at dusk as the float dips"><figcaption><h3>Go fishing</h3><p>Fourteen kinds, in the river, the sea and one flooded bit of the mine. Some only bite in the rain. One of them is older than the village.</p></figcaption></figure>
+  <figure class="a"><img class="frame" loading="lazy" src="img/fish.webp" width="1920" height="1080" alt="The farmer fishing from a wooden pier at dusk as the float dips"><figcaption><h3>Go fishing</h3><p>Sixteen kinds, in the river, the sea, the fen and one flooded bit of the mine. Some only bite in the rain. One of them is older than the village.</p></figcaption></figure>
   <figure class="b"><img class="frame" loading="lazy" src="img/mine.webp" width="1920" height="1080" alt="The farmer swinging a sword at blue slimes and bats in an icy cave"><figcaption><h3>Go down the mine</h3><p>Forty floors of copper, ice and things that wobble. Take a sword and some lunch.</p></figcaption></figure>
-  <figure class="c"><img class="frame" loading="lazy" src="img/animals.webp" width="1920" height="1080" alt="Cows, chickens and a sheep outside a red barn and a small coop"><figcaption><h3>Or stay in and make things</h3><p>Chickens, cows and sheep need feeding and fussing. Then there's cheese, cordial, jam and 58 things to make, from a fence to a sprinkler that waters 24 tiles.</p></figcaption></figure>
+  <figure class="d"><img class="frame" loading="lazy" src="img/fen.webp" width="1920" height="1080" alt="The farmer swinging a sword at a leaping toad in a marsh at dusk, with glowing wisps and a toothy plant nearby"><figcaption><h3>Follow the boards into the fen</h3><p>South of the wood it gets misty. There are cloudberries, a bell nobody rings, and toads that jump. After dark, the lights aren't lanterns.</p></figcaption></figure>
+  <figure class="c"><img class="frame" loading="lazy" src="img/animals.webp" width="1920" height="1080" alt="Cows, chickens and a sheep outside a red barn and a small coop"><figcaption><h3>Or stay in and make things</h3><p>Chickens, cows and sheep need feeding and fussing. Then there's cheese, cordial, jam and 73 things to make, from a fence to a sprinkler that waters 24 tiles.</p></figcaption></figure>
 </div></section>
 
 <section class="s5 night" id="festivals"><div class="wrap fest">
@@ -192,7 +193,7 @@ footer p{max-width:30em;font-size:1rem}
 <section class="s7 night" id="play"><div class="wrap get">
   <div><h2>It's late. One more day?</h2>
   <div class="row"><a class="btn" href="download/TansyHollow-Windows.zip" download>Download for Windows</a><a class="btn quiet" href="https://scarlett-studios.itch.io/tansy-hollow">Get it on itch.io</a></div>
-  <p>Version 1.7.0, a 10 MB zip. Unzip it and run TansyHollow.exe. There's nothing to install. <a href="patch-notes.html">See what's new</a></p>
+  <p>Version 1.8.0, an 11 MB zip. Unzip it and run TansyHollow.exe. There's nothing to install. <a href="patch-notes.html">See what's new</a></p>
   <div class="faq">
     <details><summary>Windows says it protected my PC</summary><p>That appears because the game isn't signed by a registered publisher. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
     <details><summary>Where is my farm saved?</summary><p>In <code>%APPDATA%\TansyHollow</code>. Saves are kept apart from the game, so you can update it without losing anything.</p></details>
